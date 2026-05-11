@@ -1,0 +1,323 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(145deg, #572e41 0%, #53303c 100%);
+  /* CENTRAGE PARFAIT - méthode flexbox */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Segoe UI', system-ui, 'Georgia', serif;
+  padding: 1rem;
+}
+
+/* Assure que le contenu principal est aussi centré */
+.love-card {
+  max-width: 650px;
+  width: 100%;
+  background: #fffef7;
+  border-radius: 40px 28px 48px 28px;
+  box-shadow: 0 20px 35px -15px rgba(0, 0, 0, 0.3);
+  transition: transform 0.3s ease;
+  /* Centrage supplémentaire pour être sûr */
+  margin: 0 auto;
+}
+
+.love-card:hover {
+  transform: scale(1.01);
+}
+
+.card-header {
+  background: linear-gradient(135deg, #5e2b35, #7e3d4d);
+  padding: 1.2rem 1.5rem;
+  border-radius: 40px 28px 0 0;
+  text-align: center;
+}
+
+.card-header h1 {
+  font-size: 1.8rem;
+  color: white;
+  font-family: 'Georgia', serif;
+}
+
+.card-header p {
+  color: #fff0e7;
+  margin-top: 5px;
+  font-size: 0.9rem;
+}
+
+.letter-body {
+  padding: 1.5rem;
+}
+
+.greeting {
+  font-size: 1.5rem;
+  font-family: 'Georgia', serif;
+  color: #b13e5c;
+  border-left: 4px solid #f7a1b9;
+  padding-left: 15px;
+  margin-bottom: 1.2rem;
+}
+
+.message {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #2d2a2b;
+  margin: 1.2rem 0;
+  white-space: pre-line;
+}
+
+.signature {
+  text-align: right;
+  border-top: 2px dashed #ffcbd9;
+  padding-top: 1rem;
+  font-style: italic;
+  color: #a83e5a;
+  font-size: 0.9rem;
+}
+
+.signature strong {
+  font-size: 1.1rem;
+  color: #7e3147;
+}
+
+.interactive-zone {
+  display: flex;
+  justify-content: center;
+  margin: 20px 0 12px 0;
+}
+
+.surprise-btn {
+  background: #ffdfe8;
+  border: none;
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 10px 22px;
+  border-radius: 50px;
+  color: #b33e60;
+  cursor: pointer;
+  transition: all 0.25s;
+  font-family: inherit;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+  width: auto;
+  min-width: 180px;
+}
+
+.surprise-btn:hover {
+  background: #ffc1d2;
+  transform: scale(0.97);
+}
+
+/* Message secret doux qui s'ouvre/ferme */
+.hidden-message {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.6s ease-out, padding 0.3s ease, margin 0.3s ease;
+  background: #fff1f4;
+  border-radius: 30px;
+  text-align: center;
+  margin-top: 0;
+  padding: 0 1rem;
+}
+
+.hidden-message.show {
+  max-height: 240px;
+  padding: 1rem 1rem;
+  margin-top: 12px;
+  border: 1px solid #ffbecf;
+}
+
+.hidden-message strong {
+  font-size: 0.9rem;
+}
+
+/* Poem section */
+.poem-section {
+  background: #fef5f8;
+  padding: 0.8rem;
+  border-radius: 28px;
+  margin-top: 20px;
+  text-align: center;
+  color: #9f516e;
+  font-size: 0.85rem;
+  transition: all 0.3s ease;
+}
+
+/* La ligne Peulh est cachée par défaut */
+.peulh-line {
+  display: none;
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px dashed #ffb7c5;
+  font-size: 1rem;
+  font-weight: bold;
+  color: #c97e2c;
+}
+
+.peulh-line.show {
+  display: block;
+}
+
+footer {
+  text-align: center;
+  margin-top: 1.5rem;
+  font-size: 0.65rem;
+  color: #d28faa;
+  padding-bottom: 0.5rem;
+  /* Centrage du footer aussi */
+  width: 100%;
+  max-width: 650px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ============================================ */
+/* OPTIMISATIONS SPÉCIFIQUES POUR MOBILE */
+/* ============================================ */
+
+/* Petits téléphones (iPhone SE, Galaxy S8, etc.) */
+@media (max-width: 480px) {
+  body {
+    padding: 0.75rem;
+  }
+  
+  .love-card {
+    border-radius: 32px 22px 38px 22px;
+    margin: 0 auto;
+  }
+  
+  .card-header {
+    padding: 1rem 1.2rem;
+    border-radius: 32px 22px 0 0;
+  }
+  
+  .card-header h1 {
+    font-size: 1.5rem;
+  }
+  
+  .card-header p {
+    font-size: 0.8rem;
+  }
+  
+  .letter-body {
+    padding: 1.2rem;
+  }
+  
+  .greeting {
+    font-size: 1.3rem;
+    padding-left: 12px;
+    margin-bottom: 1rem;
+  }
+  
+  .message {
+    font-size: 0.92rem;
+    line-height: 1.55;
+    margin: 1rem 0;
+  }
+  
+  .signature {
+    padding-top: 0.8rem;
+    font-size: 0.85rem;
+  }
+  
+  .signature strong {
+    font-size: 1rem;
+  }
+  
+  .surprise-btn {
+    font-size: 0.9rem;
+    padding: 9px 18px;
+    min-width: 160px;
+  }
+  
+  .hidden-message.show {
+    max-height: 240px;
+    padding: 0.9rem 0.9rem;
+  }
+  
+  .hidden-message strong {
+    font-size: 0.85rem;
+  }
+  
+  .poem-section {
+    padding: 0.7rem;
+    margin-top: 18px;
+    font-size: 0.8rem;
+  }
+  
+  .peulh-line {
+    font-size: 0.95rem;
+  }
+  
+  footer {
+    margin-top: 1.2rem;
+    font-size: 0.6rem;
+  }
+}
+
+/* Très grands téléphones et tablettes en mode portrait */
+@media (min-width: 481px) and (max-width: 768px) {
+  .love-card {
+    max-width: 550px;
+    margin: 0 auto;
+  }
+  
+  footer {
+    max-width: 550px;
+  }
+  
+  .card-header h1 {
+    font-size: 1.7rem;
+  }
+  
+  .letter-body {
+    padding: 1.8rem;
+  }
+  
+  .greeting {
+    font-size: 1.4rem;
+  }
+  
+  .message {
+    font-size: 0.98rem;
+  }
+}
+
+/* Ajustements pour éviter les débordements sur très petits écrans */
+@media (max-width: 360px) {
+  .letter-body {
+    padding: 1rem;
+  }
+  
+  .surprise-btn {
+    font-size: 0.85rem;
+    padding: 8px 16px;
+    min-width: 140px;
+  }
+  
+  .hidden-message.show {
+    max-height: 280px;
+  }
+  
+  .hidden-message strong {
+    font-size: 0.8rem;
+  }
+}
+
+/* Ordinateur : centrage parfait aussi */
+@media (min-width: 1024px) {
+  body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .love-card {
+    margin: 0 auto;
+  }
+}
